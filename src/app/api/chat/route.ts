@@ -6,6 +6,9 @@ import { profile } from "@/data/knowledge-base";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
+// Current Gemini model (gemini-1.5-flash is retired on newer API keys).
+const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+
 interface ChatMessage {
   role: "user" | "assistant";
   content: string;
@@ -70,7 +73,7 @@ export async function POST(req: NextRequest) {
   try {
     const genAI = new GoogleGenerativeAI(apiKey);
     const model = genAI.getGenerativeModel({
-      model: process.env.GEMINI_MODEL || "gemini-1.5-flash",
+      model: GEMINI_MODEL,
       systemInstruction: SYSTEM_PROMPT,
     });
 
@@ -92,7 +95,7 @@ export async function POST(req: NextRequest) {
       answer,
       sources,
       grounded: true,
-      model: process.env.GEMINI_MODEL || "gemini-1.5-flash",
+      model: GEMINI_MODEL,
     });
   } catch (err) {
     console.error("Gemini chat error:", err);
