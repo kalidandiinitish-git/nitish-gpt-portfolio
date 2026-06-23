@@ -47,7 +47,7 @@ export default function Home() {
       <div className="relative z-10 flex w-full">
         <Sidebar open={sidebarOpen} onToggle={() => setSidebarOpen((v) => !v)} />
         <div className="flex min-w-0 flex-1 flex-col">
-          <TopBar sidebarOpen={sidebarOpen} />
+          <TopBar sidebarOpen={sidebarOpen} onToggleSidebar={() => setSidebarOpen((v) => !v)} />
           <main id="main" className="min-h-0 flex-1">
             <ChatView />
           </main>

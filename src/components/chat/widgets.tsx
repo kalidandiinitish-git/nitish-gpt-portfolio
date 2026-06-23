@@ -279,64 +279,102 @@ function GitHubWidget() {
     queryFn: async () => (await fetch("/api/github")).json(),
   });
 
-  if (isLoading) return <p className="mt-3 text-[13px] text-[#8e8e8e]">Loading GitHub activity…</p>;
+  const live = data && data.available !== false;
 
-  if (!data || data.available === false) {
-    return (
-      <div className={`${card} mt-3 text-center`}>
-        <Github className="mx-auto text-primary" size={26} />
-        <p className="mt-2 text-[13px] text-white">
-          {data?.reason === "not_found" ? `GitHub user "${siteConfig.githubUsername}" wasn't found.` : "GitHub is rate-limiting right now."}
-        </p>
-        <a href={siteConfig.github} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex items-center gap-1 text-[13px] text-primary hover:underline">
-          Open GitHub profile <ArrowUpRight size={14} />
-        </a>
-      </div>
-    );
-  }
+  // Curated repositories — always shown so this section is never empty.
+  const featured = projects.map((p) => ({
+    name: p.name,
+    description: p.tagline,
+    url: p.github || siteConfig.github,
+    language: p.techStack[0],
+    extra: p.metrics[0]?.value,
+  }));
 
-  const stats = [
-    { icon: BookMarked, label: "Repos", value: data.profile.publicRepos },
-    { icon: Star, label: "Stars", value: data.stats.totalStars },
-    { icon: Users, label: "Followers", value: data.profile.followers },
-    { icon: GitFork, label: "Following", value: data.profile.following },
-  ];
+  const stats = live
+    ? [
+        { icon: BookMarked, label: "Repos", value: data!.profile.publicRepos },
+        { icon: Star, label: "Stars", value: data!.stats.totalStars },
+        { icon: Users, label: "Followers", value: data!.profile.followers },
+        { icon: GitFork, label: "Following", value: data!.profile.following },
+      ]
+    : [];
 
   return (
     <div className="mt-3 space-y-3">
-      <div className="grid grid-cols-4 gap-2">
-        {stats.map((s) => (
-          <div key={s.label} className={`${card} text-center`}>
-            <s.icon size={15} className="mx-auto text-primary" />
-            <p className="mt-1 text-base font-bold text-white">{s.value}</p>
-            <p className="text-[11px] text-[#8e8e8e]">{s.label}</p>
-          </div>
-        ))}
-      </div>
-      {data.languages.length > 0 && (
+      {/* Profile header */}
+      <a
+        href={siteConfig.github}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={`${card} flex items-center justify-between hover:border-primary/50`}
+      >
+        <span className="flex items-center gap-2 text-[13px] text-white">
+          <Github size={16} className="text-primary" />
+          github.com/{siteConfig.githubUsername}
+        </span>
+        <ArrowUpRight size={15} className="text-[#8e8e8e]" />
+      </a>
+
+      {/* Live stats when the account is reachable */}
+      {isLoading && <p className="text-[12px] text-[#8e8e8e]">Loading live GitHub activity…</p>}
+      {live && (
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+          {stats.map((s) => (
+            <div key={s.label} className={`${card} text-center`}>
+              <s.icon size={15} className="mx-auto text-primary" />
+              <p className="mt-1 text-base font-bold text-white">{s.value}</p>
+              <p className="text-[11px] text-[#8e8e8e]">{s.label}</p>
+            </div>
+          ))}
+        </div>
+      )}
+      {live && data!.languages.length > 0 && (
         <div className="flex flex-wrap gap-1.5">
-          {data.languages.map((l) => (
+          {data!.languages.map((l) => (
             <span key={l.name} className="rounded-full border border-[#3a3a3a] px-2.5 py-1 text-[12px] text-[#b4b4b4]">
               {l.name} · {l.count}
             </span>
           ))}
         </div>
       )}
+
+      {/* Featured repositories (live pinned if available, else curated projects) */}
+      <p className="pt-1 text-[12px] font-medium text-[#8e8e8e]">
+        {live ? "Pinned repositories" : "Featured repositories"}
+      </p>
       <div className="grid gap-2 sm:grid-cols-2">
-        {data.pinned.map((r) => (
-          <a key={r.name} href={r.url} target="_blank" rel="noopener noreferrer" className={`${card} hover:border-primary/50`}>
-            <div className="flex items-center justify-between">
-              <span className="text-[13px] font-semibold text-primary">{r.name}</span>
-              <ArrowUpRight size={14} className="text-[#8e8e8e]" />
-            </div>
-            <p className="mt-1 line-clamp-2 text-[12px] text-[#b4b4b4]">{r.description || "No description."}</p>
-            <div className="mt-2 flex gap-3 text-[11px] text-[#8e8e8e]">
-              {r.language && <span>{r.language}</span>}
-              <span className="flex items-center gap-1"><Star size={11} /> {r.stars}</span>
-              <span className="flex items-center gap-1"><GitFork size={11} /> {r.forks}</span>
-            </div>
-          </a>
-        ))}
+        {live && data!.pinned.length > 0
+          ? data!.pinned.map((r) => (
+              <a key={r.name} href={r.url} target="_blank" rel="noopener noreferrer" className={`${card} hover:border-primary/50`}>
+                <div className="flex items-center justify-between">
+                  <span className="truncate text-[13px] font-semibold text-primary">{r.name}</span>
+                  <ArrowUpRight size={14} className="flex-shrink-0 text-[#8e8e8e]" />
+                </div>
+                <p className="mt-1 line-clamp-2 text-[12px] text-[#b4b4b4]">{r.description || "No description."}</p>
+                <div className="mt-2 flex gap-3 text-[11px] text-[#8e8e8e]">
+                  {r.language && <span>{r.language}</span>}
+                  <span className="flex items-center gap-1"><Star size={11} /> {r.stars}</span>
+                  <span className="flex items-center gap-1"><GitFork size={11} /> {r.forks}</span>
+                </div>
+              </a>
+            ))
+          : featured.map((r) => (
+              <a key={r.name} href={r.url} target="_blank" rel="noopener noreferrer" className={`${card} hover:border-primary/50`}>
+                <div className="flex items-center justify-between">
+                  <span className="truncate text-[13px] font-semibold text-primary">{r.name}</span>
+                  <ArrowUpRight size={14} className="flex-shrink-0 text-[#8e8e8e]" />
+                </div>
+                <p className="mt-1 line-clamp-2 text-[12px] text-[#b4b4b4]">{r.description}</p>
+                <div className="mt-2 flex gap-3 text-[11px] text-[#8e8e8e]">
+                  {r.language && (
+                    <span className="flex items-center gap-1">
+                      <span className="h-2 w-2 rounded-full bg-primary" /> {r.language}
+                    </span>
+                  )}
+                  {r.extra && <span>{r.extra}</span>}
+                </div>
+              </a>
+            ))}
       </div>
     </div>
   );

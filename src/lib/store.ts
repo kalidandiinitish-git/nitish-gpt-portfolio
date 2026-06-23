@@ -36,6 +36,7 @@ interface ChatState {
   newConversation: () => string;
   setActive: (id: string) => void;
   deleteConversation: (id: string) => void;
+  clearAll: () => void;
   renameConversation: (id: string, title: string) => void;
   addMessage: (conversationId: string, message: Omit<ChatMessage, "id">) => string;
   updateMessage: (conversationId: string, messageId: string, content: string, sources?: ChatMessage["sources"]) => void;
@@ -72,6 +73,8 @@ export const useChatStore = create<ChatState>()(
           const activeId = s.activeId === id ? conversations[0]?.id ?? null : s.activeId;
           return { conversations, activeId };
         }),
+
+      clearAll: () => set({ conversations: [], activeId: null }),
 
       renameConversation: (id, title) =>
         set((s) => ({

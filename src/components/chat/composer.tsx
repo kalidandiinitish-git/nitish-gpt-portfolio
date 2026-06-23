@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Plus, Mic, AudioLines, ArrowUp, Square } from "lucide-react";
+import { Plus, Mic, ArrowUp, Square, FolderGit2, Code2, FileText, Mail } from "lucide-react";
+import { ASK_WIDGET_EVENT, type WidgetType } from "@/lib/widgets";
 
 interface ComposerProps {
   onSend: (text: string) => void;
@@ -10,7 +11,6 @@ interface ComposerProps {
   streaming?: boolean;
 }
 
-// Minimal typing for the Web Speech API (not in standard TS lib DOM).
 type SpeechRecognitionLike = {
   lang: string;
   interimResults: boolean;
@@ -21,19 +21,37 @@ type SpeechRecognitionLike = {
   onend: (() => void) | null;
 };
 
+const QUICK_ACTIONS: { icon: typeof FolderGit2; label: string; type: WidgetType }[] = [
+  { icon: FolderGit2, label: "Projects", type: "projects" },
+  { icon: Code2, label: "Skills", type: "skills" },
+  { icon: FileText, label: "Resume", type: "resume" },
+  { icon: Mail, label: "Contact", type: "contact" },
+];
+
 export function Composer({ onSend, disabled, onStop, streaming }: ComposerProps) {
   const [value, setValue] = useState("");
   const [listening, setListening] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const taRef = useRef<HTMLTextAreaElement>(null);
   const recognitionRef = useRef<SpeechRecognitionLike | null>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
 
-  // Auto-resize the textarea up to a max height.
   useEffect(() => {
     const ta = taRef.current;
     if (!ta) return;
     ta.style.height = "auto";
     ta.style.height = `${Math.min(ta.scrollHeight, 200)}px`;
   }, [value]);
+
+  // Close the quick-actions menu on outside click.
+  useEffect(() => {
+    if (!menuOpen) return;
+    function onClick(e: MouseEvent) {
+      if (menuRef.current && !menuRef.current.contains(e.target as Node)) setMenuOpen(false);
+    }
+    document.addEventListener("mousedown", onClick);
+    return () => document.removeEventListener("mousedown", onClick);
+  }, [menuOpen]);
 
   function submit() {
     const text = value.trim();
@@ -56,7 +74,7 @@ export function Composer({ onSend, disabled, onStop, streaming }: ComposerProps)
     };
     const SR = w.SpeechRecognition || w.webkitSpeechRecognition;
     if (!SR) {
-      alert("Voice input isn't supported in this browser.");
+      alert("Voice input isn't supported in this browser. Try Chrome or Edge.");
       return;
     }
     if (listening) {
@@ -69,9 +87,7 @@ export function Composer({ onSend, disabled, onStop, streaming }: ComposerProps)
     recognition.continuous = false;
     recognition.onresult = (e) => {
       let transcript = "";
-      for (let i = 0; i < e.results.length; i++) {
-        transcript += e.results[i][0].transcript;
-      }
+      for (let i = 0; i < e.results.length; i++) transcript += e.results[i][0].transcript;
       setValue(transcript);
     };
     recognition.onend = () => setListening(false);
@@ -80,16 +96,40 @@ export function Composer({ onSend, disabled, onStop, streaming }: ComposerProps)
     setListening(true);
   }
 
+  function quickAction(type: WidgetType) {
+    setMenuOpen(false);
+    window.dispatchEvent(new CustomEvent(ASK_WIDGET_EVENT, { detail: type }));
+  }
+
   return (
-    <div className="mx-auto w-full max-w-3xl px-4">
-      <div className="flex items-end gap-2 rounded-[26px] border border-[#3a3a3a] bg-[#303030]/90 px-3 py-2 shadow-lg backdrop-blur transition-all focus-within:border-primary/60 focus-within:shadow-primary/10">
-        <button
-          type="button"
-          aria-label="Attach"
-          className="grid h-9 w-9 flex-shrink-0 place-items-center rounded-full text-[#b4b4b4] hover:bg-[#454545] hover:text-white"
-        >
-          <Plus size={20} />
-        </button>
+    <div className="mx-auto w-full max-w-3xl px-3 sm:px-4">
+      <div className="flex items-end gap-1.5 rounded-[26px] border border-[#3a3a3a] bg-[#303030]/90 px-2.5 py-2 shadow-lg backdrop-blur transition-all focus-within:border-primary/60 focus-within:shadow-primary/10 sm:gap-2 sm:px-3">
+        {/* Quick-actions menu */}
+        <div className="relative" ref={menuRef}>
+          <button
+            type="button"
+            onClick={() => setMenuOpen((v) => !v)}
+            aria-label="Quick actions"
+            aria-expanded={menuOpen}
+            className={`grid h-9 w-9 flex-shrink-0 place-items-center rounded-full transition-colors hover:bg-[#454545] hover:text-white ${menuOpen ? "bg-[#454545] text-white" : "text-[#b4b4b4]"}`}
+          >
+            <Plus size={20} className={menuOpen ? "rotate-45 transition-transform" : "transition-transform"} />
+          </button>
+          {menuOpen && (
+            <div className="absolute bottom-12 left-0 z-50 w-44 overflow-hidden rounded-xl border border-[#3a3a3a] bg-[#1c1c1c] py-1 shadow-2xl">
+              {QUICK_ACTIONS.map((a) => (
+                <button
+                  key={a.type}
+                  type="button"
+                  onClick={() => quickAction(a.type)}
+                  className="flex w-full items-center gap-3 px-3 py-2.5 text-left text-sm text-[#ececec] hover:bg-[#2a2a2a]"
+                >
+                  <a.icon size={16} className="text-primary" /> {a.label}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
 
         <textarea
           ref={taRef}
@@ -97,52 +137,44 @@ export function Composer({ onSend, disabled, onStop, streaming }: ComposerProps)
           value={value}
           onChange={(e) => setValue(e.target.value)}
           onKeyDown={onKeyDown}
-          placeholder="Ask anything"
+          placeholder="Ask anything about Nitish"
           aria-label="Message AI Nitish"
           className="max-h-[200px] flex-1 resize-none bg-transparent py-1.5 text-[15px] text-white outline-none placeholder:text-[#8e8e8e]"
         />
-
-        <button
-          type="button"
-          onClick={toggleDictation}
-          aria-label="Dictate"
-          className={`grid h-9 w-9 flex-shrink-0 place-items-center rounded-full hover:bg-[#454545] hover:text-white ${
-            listening ? "animate-pulse text-primary" : "text-[#b4b4b4]"
-          }`}
-        >
-          <Mic size={20} />
-        </button>
 
         {streaming ? (
           <button
             type="button"
             onClick={onStop}
-            aria-label="Stop"
+            aria-label="Stop generating"
             className="grid h-9 w-9 flex-shrink-0 place-items-center rounded-full bg-white text-black hover:bg-white/90"
           >
-            <Square size={16} fill="currentColor" />
+            <Square size={15} fill="currentColor" />
           </button>
         ) : value.trim() ? (
           <button
             type="button"
             onClick={submit}
             disabled={disabled}
-            aria-label="Send"
-            className="grid h-9 w-9 flex-shrink-0 place-items-center rounded-full bg-white text-black hover:bg-white/90 disabled:opacity-40"
+            aria-label="Send message"
+            className="grid h-9 w-9 flex-shrink-0 place-items-center rounded-full bg-white text-black transition-transform hover:bg-white/90 active:scale-95 disabled:opacity-40"
           >
             <ArrowUp size={20} />
           </button>
         ) : (
           <button
             type="button"
-            aria-label="Voice mode"
-            className="grid h-9 w-9 flex-shrink-0 place-items-center rounded-full bg-white text-black hover:bg-white/90"
+            onClick={toggleDictation}
+            aria-label={listening ? "Stop dictation" : "Dictate with voice"}
+            className={`grid h-9 w-9 flex-shrink-0 place-items-center rounded-full transition-colors ${
+              listening ? "animate-pulse bg-primary text-white" : "bg-white text-black hover:bg-white/90"
+            }`}
           >
-            <AudioLines size={18} />
+            <Mic size={18} />
           </button>
         )}
       </div>
-      <p className="py-2 text-center text-xs text-[#8e8e8e]">
+      <p className="px-2 py-2 text-center text-[11px] leading-tight text-[#8e8e8e]">
         AI Nitish is grounded in Nitish Kalidandi&apos;s real profile. It can make mistakes.
       </p>
     </div>
