@@ -6,6 +6,7 @@ export const siteConfig = {
     "Nitish Kalidandi is a Full Stack Developer and AI Engineer based in Hyderabad, India. He builds AI-powered applications, SaaS platforms, and intelligent automation with Next.js, FastAPI, and Generative AI.",
   location: "Hyderabad, India",
   email: "kalidandiinitish@gmail.com",
+  phone: "+91 6301584860",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://nitishkalidandi.vercel.app",
   github: "https://github.com/NitishKalidandi",
   githubUsername: process.env.NEXT_PUBLIC_GITHUB_USERNAME || "NitishKalidandi",

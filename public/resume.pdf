@@ -3,22 +3,208 @@
 << /Type /Catalog /Pages 2 0 R >>
 endobj
 2 0 obj
-<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+<< /Type /Pages /Kids [5 0 R 7 0 R] /Count 2 >>
 endobj
 3 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
-endobj
-4 0 obj
-<< /Length 140 >>
-stream
-BT /F1 22 Tf 72 720 Td (Nitish Kalidandi) Tj ET
-BT /F1 14 Tf 72 690 Td (Full Stack Developer | AI Engineer) Tj ET
-BT /F1 12 Tf 72 660 Td (Replace this file with your real resume.) Tj ET
-endstream
-endobj
-5 0 obj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
 endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 2382 >>
+stream
+BT
+/F1 10 Tf
+/F2 22 Tf
+1 0 0 1 56 800 Tm
+(Nitish Kalidandi) Tj
+/F1 9 Tf
+1 0 0 1 56 774 Tm
+(Full Stack Developer | AI Engineer  -  Hyderabad, India) Tj
+/F1 9 Tf
+1 0 0 1 56 761 Tm
+(+91 6301584860  -  kalidandiinitish@gmail.com) Tj
+/F1 9 Tf
+1 0 0 1 56 748 Tm
+(linkedin.com/in/kalidandi-Nitish  -  github.com/NitishKalidandi) Tj
+/F1 9 Tf
+1 0 0 1 56 735 Tm
+() Tj
+/F2 13 Tf
+1 0 0 1 56 727 Tm
+(Professional Summary) Tj
+/F1 9.5 Tf
+1 0 0 1 56 707 Tm
+(Transforming ideas into digital reality as a Full Stack Developer. With projects across) Tj
+/F1 9.5 Tf
+1 0 0 1 56 694 Tm
+(GitHub repositories and a track record of delivering end-to-end solutions, I excel in) Tj
+/F1 9.5 Tf
+1 0 0 1 56 681 Tm
+(rapid prototyping, full-stack development, and innovative AI-powered tech solutions.) Tj
+/F1 9 Tf
+1 0 0 1 56 668 Tm
+() Tj
+/F2 13 Tf
+1 0 0 1 56 660 Tm
+(Education) Tj
+/F1 9.5 Tf
+1 0 0 1 56 640 Tm
+(B.Tech in Computer Science & Engineering \(AI & ML\)            Expected 2027) Tj
+/F1 9.5 Tf
+1 0 0 1 56 627 Tm
+(Malla Reddy Engineering College) Tj
+/F1 9 Tf
+1 0 0 1 56 614 Tm
+() Tj
+/F2 13 Tf
+1 0 0 1 56 606 Tm
+(Skills) Tj
+/F1 9.5 Tf
+1 0 0 1 56 586 Tm
+(Languages: Python, Java, JavaScript, TypeScript) Tj
+/F1 9.5 Tf
+1 0 0 1 56 573 Tm
+(Web & App Dev: Next.js 14, React, FastAPI, Django, HTML, CSS) Tj
+/F1 9.5 Tf
+1 0 0 1 56 560 Tm
+(AI & ML: Generative AI, NLP, Prompt Engineering, Data Analysis) Tj
+/F1 9.5 Tf
+1 0 0 1 56 547 Tm
+(Databases: SQL, PostgreSQL, MongoDB, Supabase, MySQL) Tj
+/F1 9.5 Tf
+1 0 0 1 56 534 Tm
+(Tools & Other: Git, GitHub, Postman, SaaS/Vibe-Coding, Digital Marketing, Photoshop) Tj
+/F1 9 Tf
+1 0 0 1 56 521 Tm
+() Tj
+/F2 13 Tf
+1 0 0 1 56 513 Tm
+(Experience) Tj
+/F2 9.5 Tf
+1 0 0 1 56 493 Tm
+(Machine Learning Intern - Brainwave Matrix Solutions      Jul 2025 - Sep 2025) Tj
+/F1 9.5 Tf
+1 0 0 1 56 479 Tm
+(- Built a Fake News Detector using NLP, preprocessing, and TF-IDF vectorization.) Tj
+/F1 9.5 Tf
+1 0 0 1 56 466 Tm
+(- Trained & evaluated Naive Bayes, Random Forest, and LSTM models \(up to 95% accuracy\).) Tj
+/F1 9 Tf
+1 0 0 1 56 453 Tm
+() Tj
+/F2 9.5 Tf
+1 0 0 1 56 445 Tm
+(Full Stack Developer Intern - Edunet Foundation \(IBM\)     Jul 2024 - Aug 2024) Tj
+/F1 9.5 Tf
+1 0 0 1 56 431 Tm
+(- Hands-on experience in AI, Cloud Computing, and Front-End Development.) Tj
+/F1 9.5 Tf
+1 0 0 1 56 418 Tm
+(- Built and presented real-world projects; strengthened ML, NLP, and chatbot skills.) Tj
+ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 2067 >>
+stream
+BT
+/F1 10 Tf
+/F2 13 Tf
+1 0 0 1 56 800 Tm
+(Projects) Tj
+/F2 9.5 Tf
+1 0 0 1 56 780 Tm
+(BizAgentX \(Agentathon\) - Multi-Agent AI Platform          Dec 2025) Tj
+/F1 9.5 Tf
+1 0 0 1 56 766 Tm
+(- Multi-agent AI system with 4 agents \(Finance, Inventory, Marketing, Orchestrator\).) Tj
+/F1 9.5 Tf
+1 0 0 1 56 753 Tm
+(- Google Gemini AI with NLP intent classification and entity extraction for routing.) Tj
+/F1 9 Tf
+1 0 0 1 56 740 Tm
+() Tj
+/F2 9.5 Tf
+1 0 0 1 56 732 Tm
+(Suraksha - PII Redaction Platform                         Nov 2025) Tj
+/F1 9.5 Tf
+1 0 0 1 56 718 Tm
+(- Full-stack PII redaction \(Next.js, FastAPI, Microsoft Presidio\) detecting 10+ entity) Tj
+/F1 9.5 Tf
+1 0 0 1 56 705 Tm
+(  types \(Aadhaar, PAN, Email, Phone, Passport, IFSC\) from PDFs/images via OCR + regex.) Tj
+/F1 9.5 Tf
+1 0 0 1 56 692 Tm
+(- HTML5 Canvas viewer, draw-to-redact, entity toggles, Supabase auth; privacy-first.) Tj
+/F1 9 Tf
+1 0 0 1 56 679 Tm
+() Tj
+/F2 9.5 Tf
+1 0 0 1 56 671 Tm
+(Fake News Detector - NLP Classification) Tj
+/F1 9.5 Tf
+1 0 0 1 56 657 Tm
+(- NLP + TF-IDF with Naive Bayes, Random Forest, and LSTM; up to 95% accuracy.) Tj
+/F1 9 Tf
+1 0 0 1 56 644 Tm
+() Tj
+/F2 13 Tf
+1 0 0 1 56 636 Tm
+(Certifications) Tj
+/F1 9.5 Tf
+1 0 0 1 56 616 Tm
+(- Google IT Automation with Python \(Coursera\)) Tj
+/F1 9.5 Tf
+1 0 0 1 56 603 Tm
+(- AI Foundations \(IBM\)   -   AI-900: Azure AI Fundamentals \(Microsoft\)) Tj
+/F1 9.5 Tf
+1 0 0 1 56 590 Tm
+(- J.P. Morgan Software Engineering Job Simulation) Tj
+/F1 9.5 Tf
+1 0 0 1 56 577 Tm
+(- AWS Solutions Architecture Job Simulation   -   Cisco Python Essentials 1 & 2) Tj
+/F1 9.5 Tf
+1 0 0 1 56 564 Tm
+(- Postman API Fundamentals Student Expert) Tj
+/F1 9.5 Tf
+1 0 0 1 56 551 Tm
+(- AWS Foundations of Prompt Engineering   -   IBM Prompt Engineering for Everyone) Tj
+/F1 9 Tf
+1 0 0 1 56 538 Tm
+() Tj
+/F2 13 Tf
+1 0 0 1 56 530 Tm
+(Achievements) Tj
+/F1 9.5 Tf
+1 0 0 1 56 510 Tm
+(- Projects in 2 Months: rapid, agile delivery of end-to-end solutions under tight deadlines.) Tj
+/F1 9.5 Tf
+1 0 0 1 56 497 Tm
+(- Student Ambassador: Wipro DICE, LetsUpgrade.) Tj
+ET
+endstream
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000191 00000 n 
+0000000266 00000 n 
+0000000402 00000 n 
+0000002836 00000 n 
+0000002972 00000 n 
 trailer
-<< /Root 1 0 R >>
+<< /Size 9 /Root 1 0 R >>
+startxref
+5091
 %%EOF

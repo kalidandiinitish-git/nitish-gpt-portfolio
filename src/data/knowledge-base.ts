@@ -1,13 +1,8 @@
 /**
- * Knowledge base for the "AI Nitish" assistant.
+ * Knowledge base for the "AI Nitish" assistant — sourced from Nitish Kalidandi's resume.
  *
- * This file is the single source of truth that powers:
- *  - The portfolio UI sections (About, Skills, Experience, Projects, etc.)
- *  - The RAG retrieval layer (see src/lib/rag.ts) that grounds the chatbot.
- *
- * Each `KnowledgeChunk` is an independently retrievable document. The chat API
- * embeds the user question, scores it against these chunks, and feeds the most
- * relevant ones to Gemini as grounding context.
+ * Single source of truth that powers both the chat widgets and the RAG layer
+ * (src/lib/rag.ts) that grounds the assistant's answers.
  */
 
 export interface KnowledgeChunk {
@@ -31,13 +26,14 @@ export const profile = {
   role: "Full Stack Developer | AI Engineer",
   location: "Hyderabad, India",
   email: "kalidandiinitish@gmail.com",
+  phone: "+91 6301584860",
   github: "https://github.com/NitishKalidandi",
   linkedin: "https://linkedin.com/in/kalidandi-Nitish",
-  degree: "B.Tech Computer Science & Engineering (AI & ML)",
+  degree: "B.Tech in Computer Science & Engineering (AI & ML)",
   college: "Malla Reddy Engineering College",
   graduation: "2027",
   summary:
-    "Transforming ideas into digital reality as a Full Stack Developer. Experienced in building AI-powered applications, SaaS platforms, modern web applications, and automation solutions. Skilled in Next.js, React, TypeScript, FastAPI, Python, AI/ML, NLP, PostgreSQL, MongoDB, Supabase, and Generative AI.",
+    "Transforming ideas into digital reality as a Full Stack Developer. With projects across GitHub repositories and a track record of delivering end-to-end solutions, Nitish excels in rapid prototyping, full-stack development, and innovative AI-powered tech solutions.",
 };
 
 export interface SkillCategory {
@@ -47,31 +43,22 @@ export interface SkillCategory {
 
 export const skills: SkillCategory[] = [
   {
-    category: "Frontend",
+    category: "Languages",
     skills: [
-      { name: "React", level: 92 },
-      { name: "Next.js", level: 90 },
-      { name: "TypeScript", level: 88 },
+      { name: "Python", level: 92 },
+      { name: "Java", level: 78 },
       { name: "JavaScript", level: 90 },
-      { name: "HTML", level: 95 },
-      { name: "CSS / Tailwind", level: 92 },
+      { name: "TypeScript", level: 88 },
     ],
   },
   {
-    category: "Backend",
+    category: "Web & App Development",
     skills: [
+      { name: "Next.js 14", level: 90 },
+      { name: "React", level: 90 },
       { name: "FastAPI", level: 88 },
-      { name: "Python", level: 90 },
       { name: "Django", level: 78 },
-    ],
-  },
-  {
-    category: "Database",
-    skills: [
-      { name: "PostgreSQL", level: 85 },
-      { name: "MongoDB", level: 82 },
-      { name: "Supabase", level: 85 },
-      { name: "MySQL", level: 80 },
+      { name: "HTML / CSS", level: 93 },
     ],
   },
   {
@@ -80,17 +67,27 @@ export const skills: SkillCategory[] = [
       { name: "Generative AI", level: 88 },
       { name: "NLP", level: 85 },
       { name: "Prompt Engineering", level: 90 },
-      { name: "Machine Learning", level: 82 },
       { name: "Data Analysis", level: 80 },
     ],
   },
   {
-    category: "Tools",
+    category: "Databases",
     skills: [
-      { name: "Git", level: 90 },
-      { name: "GitHub", level: 90 },
+      { name: "PostgreSQL", level: 85 },
+      { name: "MongoDB", level: 82 },
+      { name: "Supabase", level: 85 },
+      { name: "MySQL", level: 80 },
+      { name: "SQL", level: 85 },
+    ],
+  },
+  {
+    category: "Tools & Other",
+    skills: [
+      { name: "Git / GitHub", level: 90 },
       { name: "Postman", level: 85 },
-      { name: "VS Code", level: 95 },
+      { name: "SaaS / Vibe-Coding", level: 85 },
+      { name: "Digital Marketing", level: 75 },
+      { name: "Photoshop", level: 70 },
     ],
   },
 ];
@@ -105,29 +102,28 @@ export interface Experience {
 
 export const experiences: Experience[] = [
   {
-    company: "Edunet Foundation (IBM SkillsBuild)",
-    role: "Full Stack Developer Intern",
-    period: "2024",
+    company: "Brainwave Matrix Solutions",
+    role: "Machine Learning Intern",
+    period: "Jul 2025 – Sep 2025",
     description:
-      "Built AI-powered and cloud-integrated full stack projects as part of the IBM SkillsBuild program, focusing on practical product development and chatbot solutions.",
+      "Built a machine learning-based Fake News Detector using NLP techniques, comparing classical and deep learning models for text classification.",
     responsibilities: [
-      "Developed AI-powered application features and chatbots",
-      "Worked with cloud services for deployment and integration",
-      "Built responsive frontend interfaces",
-      "Delivered end-to-end project work under mentorship",
+      "Developed a Fake News Detector with NLP preprocessing and TF-IDF vectorization",
+      "Trained and evaluated Naive Bayes, Random Forest, and LSTM models",
+      "Achieved up to 95% classification accuracy",
     ],
   },
   {
-    company: "Brainwave Matrix Solutions",
-    role: "Machine Learning Intern",
-    period: "2024",
+    company: "Edunet Foundation (IBM SkillsBuild)",
+    role: "Full Stack Developer Intern",
+    period: "Jul 2024 – Aug 2024",
     description:
-      "Focused on NLP and a Fake News Detection system, applying classical ML and deep learning techniques to text classification problems.",
+      "Gained hands-on experience in AI, Cloud Computing, and Front-End Development by building and presenting real-world projects.",
     responsibilities: [
-      "Built a Fake News Detection pipeline using TF-IDF features",
-      "Applied NLP preprocessing and feature engineering",
-      "Trained and compared Random Forest and Naive Bayes models",
-      "Explored LSTM-based deep learning for sequence classification",
+      "Built and presented real-world AI and front-end projects",
+      "Worked across AI, Cloud Computing, and Front-End Development",
+      "Enhanced skills in machine learning, NLP, and chatbots",
+      "Strengthened problem-solving through applied project work",
     ],
   },
 ];
@@ -149,14 +145,14 @@ export interface Project {
 export const projects: Project[] = [
   {
     slug: "bizagentx",
-    name: "BizAgentX",
-    tagline: "Multi-Agent AI Platform",
+    name: "BizAgentX (Agentathon)",
+    tagline: "Multi-Agent AI Platform · Open Source · Dec 2025",
     problem:
-      "Small businesses juggle finance, inventory, and marketing across disconnected tools, with no single intelligent layer to coordinate decisions.",
+      "Businesses juggle finance, inventory, and marketing across disconnected tools with no intelligent layer to route and answer queries autonomously.",
     solution:
-      "A multi-agent AI platform where specialized agents (Finance, Inventory, Marketing) are coordinated by an Orchestrator that routes user intent to the right agent and composes their outputs.",
+      "A multi-agent AI system with 4 specialized agents (Finance, Inventory, Marketing, and an Orchestrator) that uses NLP-based intent classification and entity extraction to autonomously route and respond to business queries.",
     architecture:
-      "User input flows through an intent classifier and entity extractor, then to an Orchestrator Agent that delegates to domain agents. Each agent uses the Gemini API with tailored prompts and tools, returning structured responses merged into a single answer.",
+      "User queries pass through NLP intent classification and entity extraction. An Orchestrator agent routes each query to the right domain agent (Finance, Inventory, or Marketing), each powered by Google Gemini AI, and composes a unified response.",
     features: [
       "Finance Agent",
       "Inventory Agent",
@@ -164,65 +160,65 @@ export const projects: Project[] = [
       "Orchestrator Agent",
       "Intent Classification",
       "Entity Extraction",
-      "Gemini Integration",
+      "Google Gemini AI",
     ],
-    techStack: ["Next.js", "FastAPI", "Python", "Google Gemini", "PostgreSQL"],
+    techStack: ["Google Gemini AI", "Python", "NLP", "Next.js", "FastAPI"],
     metrics: [
       { label: "AI Agents", value: "4" },
-      { label: "Intent Accuracy", value: "92%" },
-      { label: "Avg Response", value: "<2s" },
+      { label: "Built for", value: "Agentathon" },
+      { label: "Type", value: "Open Source" },
     ],
     github: "https://github.com/NitishKalidandi",
   },
   {
     slug: "suraksha",
     name: "Suraksha",
-    tagline: "PII Redaction Platform",
+    tagline: "PII Redaction Platform · Open Source · Nov 2025",
     problem:
-      "Organizations handling documents risk leaking sensitive personal data like Aadhaar and PAN numbers, and manual redaction is slow and error-prone.",
+      "Documents routinely leak sensitive personal data (Aadhaar, PAN, passport, etc.), and manual redaction is slow, error-prone, and risks permanent storage of private files.",
     solution:
-      "An automated PII redaction platform that detects and masks sensitive identifiers in documents and images using OCR and Microsoft Presidio, with a canvas-based review and annotation step.",
+      "A full-stack PII redaction tool that automatically detects 10+ sensitive entity types from PDFs and images using OCR plus custom regex recognizers, then applies irreversible black-box redaction — following a privacy-first architecture where no documents are stored permanently.",
     architecture:
-      "Documents are processed through OCR to extract text, then passed to Presidio analyzers and custom Aadhaar/PAN recognizers. Detected entities are mapped back to bounding boxes and redacted on a canvas; processed PDFs are re-assembled with privacy-preserving output.",
+      "Next.js frontend + FastAPI backend with Microsoft Presidio and OCR. Detected entities (Aadhaar, PAN, Email, Phone, Passport, IFSC, and more) are highlighted on an interactive HTML5 Canvas viewer with manual draw-to-redact, selective entity toggles, and Supabase authentication.",
     features: [
-      "OCR",
+      "OCR + custom regex recognizers",
       "Microsoft Presidio",
-      "Aadhaar Detection",
-      "PAN Detection",
-      "PDF Processing",
-      "Canvas Annotation",
-      "Privacy-First Architecture",
+      "10+ PII entity types",
+      "HTML5 Canvas viewer",
+      "Draw-to-redact + entity toggles",
+      "Supabase Auth",
+      "Privacy-first (no permanent storage)",
     ],
-    techStack: ["FastAPI", "Python", "Presidio", "Tesseract OCR", "Next.js"],
+    techStack: ["Next.js", "FastAPI", "Microsoft Presidio", "OCR", "Supabase"],
     metrics: [
       { label: "PII Types", value: "10+" },
-      { label: "Detection", value: "High recall" },
-      { label: "Formats", value: "PDF / Image" },
+      { label: "Redaction", value: "Irreversible" },
+      { label: "Type", value: "Open Source" },
     ],
     github: "https://github.com/NitishKalidandi",
   },
   {
     slug: "fake-news-detector",
     name: "Fake News Detector",
-    tagline: "NLP Text Classification System",
+    tagline: "NLP Text Classification · Brainwave Matrix",
     problem:
       "Misinformation spreads faster than fact-checkers can respond, and readers lack quick tools to gauge the credibility of an article.",
     solution:
-      "A machine learning system that classifies news text as real or fake using TF-IDF feature extraction and classical ML models, reaching around 95% accuracy on the evaluation set.",
+      "A machine learning system that classifies news as real or fake using NLP preprocessing, TF-IDF vectorization, and classification algorithms, reaching up to 95% accuracy.",
     architecture:
-      "Text is cleaned and vectorized with TF-IDF, then classified by trained models (Random Forest / Naive Bayes), with an optional LSTM variant for sequence modeling. The model is exposed through a simple inference API.",
+      "Text is cleaned and vectorized with TF-IDF, then classified by trained models. Naive Bayes, Random Forest, and an LSTM deep-learning model were trained and compared on the task.",
     features: [
       "NLP Preprocessing",
       "TF-IDF Vectorization",
-      "Machine Learning Classification",
-      "Random Forest & Naive Bayes",
-      "95% Accuracy",
+      "Naive Bayes & Random Forest",
+      "LSTM deep learning",
+      "Up to 95% accuracy",
     ],
-    techStack: ["Python", "scikit-learn", "NLP", "TF-IDF", "Pandas"],
+    techStack: ["Python", "scikit-learn", "NLP", "TF-IDF", "LSTM"],
     metrics: [
       { label: "Accuracy", value: "95%" },
       { label: "Models", value: "3" },
-      { label: "Task", value: "Binary classification" },
+      { label: "Task", value: "Classification" },
     ],
     github: "https://github.com/NitishKalidandi",
   },
@@ -234,13 +230,15 @@ export interface Certification {
 }
 
 export const certifications: Certification[] = [
-  { name: "Google IT Automation with Python", issuer: "Google" },
+  { name: "IT Automation with Python", issuer: "Google (Coursera)" },
   { name: "AI Foundations", issuer: "IBM" },
-  { name: "Azure AI Fundamentals", issuer: "Microsoft" },
-  { name: "AWS Solutions Architecture", issuer: "Amazon Web Services" },
-  { name: "Python Essentials", issuer: "Cisco" },
-  { name: "Postman API Expert", issuer: "Postman" },
-  { name: "Prompt Engineering", issuer: "Certification" },
+  { name: "AI-900: Azure AI Fundamentals", issuer: "Microsoft" },
+  { name: "Software Engineering Job Simulation", issuer: "J.P. Morgan" },
+  { name: "Solutions Architecture Job Simulation", issuer: "AWS" },
+  { name: "Python Essentials 1 & 2", issuer: "Cisco" },
+  { name: "API Fundamentals Student Expert", issuer: "Postman" },
+  { name: "Foundations of Prompt Engineering", issuer: "AWS" },
+  { name: "Prompt Engineering for Everyone", issuer: "IBM" },
 ];
 
 export interface Achievement {
@@ -250,20 +248,20 @@ export interface Achievement {
 }
 
 export const achievements: Achievement[] = [
-  { label: "Projects Built", value: 10, suffix: "+" },
+  { label: "Open Source Projects", value: 2, suffix: "" },
   { label: "Internships Completed", value: 2, suffix: "" },
-  { label: "Technologies Learned", value: 20, suffix: "+" },
-  { label: "Certifications Earned", value: 7, suffix: "" },
-  { label: "Open Source Contributions", value: 15, suffix: "+" },
+  { label: "Certifications Earned", value: 9, suffix: "" },
+  { label: "Technologies Used", value: 20, suffix: "+" },
+  { label: "Model Accuracy", value: 95, suffix: "%" },
 ];
 
 export const about = {
   journey:
-    "Nitish's journey started with curiosity about how software turns ideas into products people actually use. That curiosity grew into a focus on building full stack and AI-powered applications, from intelligent agents to privacy tooling.",
+    "Nitish's journey is defined by rapid, hands-on building — shipping AI-powered, full-stack projects end-to-end across GitHub, from multi-agent systems to privacy tooling.",
   vision:
-    "To build AI products that are genuinely useful, accessible, and production-grade, not demos that stay in notebooks.",
+    "To build AI products that are genuinely useful, accessible, and production-grade — not demos that stay in notebooks.",
   goals:
-    "Ship real SaaS and AI products, contribute to open source, and grow into a staff-level engineer who can take an idea from architecture to deployment.",
+    "Ship real SaaS and AI products, contribute to open source, and grow into a staff-level engineer who owns ideas from architecture to deployment.",
   philosophy:
     "Write code that is simple, correct, and maintainable. Optimize for clarity first, performance where it matters, and always ship something that works end-to-end.",
   learningMindset:
@@ -278,86 +276,86 @@ export const knowledgeChunks: KnowledgeChunk[] = [
     id: "profile-overview",
     category: "profile",
     title: "Who is Nitish Kalidandi",
-    content: `${profile.name} is a ${profile.role} based in ${profile.location}. ${profile.summary} He can be reached at ${profile.email}.`,
-    keywords: ["who", "nitish", "about", "summary", "developer", "engineer", "introduction"],
+    content: `${profile.name} is a ${profile.role} based in ${profile.location}. ${profile.summary} Reach him at ${profile.email} or ${profile.phone}.`,
+    keywords: ["who", "nitish", "about", "summary", "developer", "engineer", "introduction", "contact info"],
   },
   {
     id: "education",
     category: "education",
     title: "Education",
-    content: `Nitish is pursuing a ${profile.degree} at ${profile.college}, with expected graduation in ${profile.graduation}. His coursework and self-study center on AI, machine learning, and full stack software engineering.`,
-    keywords: ["education", "degree", "college", "study", "graduation", "btech", "university", "ai ml"],
+    content: `Nitish is pursuing a ${profile.degree} at ${profile.college}, expected to graduate in ${profile.graduation}. His focus is AI, machine learning, and full stack software engineering.`,
+    keywords: ["education", "degree", "college", "study", "graduation", "btech", "malla reddy", "ai ml"],
   },
   {
     id: "skills-overview",
     category: "skills",
     title: "Technical Skills",
     content:
-      "Frontend: React, Next.js, TypeScript, JavaScript, HTML, CSS/Tailwind. Backend: FastAPI, Python, Django. Databases: PostgreSQL, MongoDB, Supabase, MySQL. AI & ML: Generative AI, NLP, Prompt Engineering, Machine Learning, Data Analysis. Tools: Git, GitHub, Postman, VS Code. His strongest skills are full stack development with Next.js/FastAPI and applied Generative AI.",
-    keywords: ["skills", "technologies", "stack", "frontend", "backend", "database", "ai", "ml", "strongest", "know", "tools"],
-  },
-  {
-    id: "experience-edunet",
-    category: "experience",
-    title: "Edunet Foundation (IBM SkillsBuild) Internship",
-    content:
-      "At Edunet Foundation through IBM SkillsBuild, Nitish worked as a Full Stack Developer Intern building AI-powered features, chatbots, cloud-integrated projects, and responsive frontends end-to-end under mentorship.",
-    keywords: ["experience", "internship", "edunet", "ibm", "skillsbuild", "full stack", "intern", "chatbot", "cloud"],
+      "Languages: Python, Java, JavaScript, TypeScript. Web & App Development: Next.js 14, React, FastAPI, Django, HTML, CSS. AI & ML: Generative AI, NLP, Prompt Engineering, Data Analysis. Databases: SQL, PostgreSQL, MongoDB, Supabase, MySQL. Tools: Git, GitHub, Postman. Other: SaaS & Vibe-Coding, Digital Marketing, Content Creation, Photoshop. His strongest areas are full-stack development (Next.js/FastAPI) and applied Generative AI.",
+    keywords: ["skills", "technologies", "stack", "languages", "python", "java", "frontend", "backend", "database", "ai", "ml", "strongest", "know", "tools"],
   },
   {
     id: "experience-brainwave",
     category: "experience",
-    title: "Brainwave Matrix Solutions Internship",
+    title: "Brainwave Matrix Solutions — Machine Learning Intern",
     content:
-      "At Brainwave Matrix Solutions, Nitish was a Machine Learning Intern who built a Fake News Detection system using TF-IDF, NLP preprocessing, Random Forest and Naive Bayes models, and explored LSTM deep learning.",
-    keywords: ["experience", "internship", "brainwave", "machine learning", "ml", "nlp", "fake news", "intern"],
+      "At Brainwave Matrix Solutions (Jul 2025 – Sep 2025), Nitish was a Machine Learning Intern who built a Fake News Detector using NLP preprocessing and TF-IDF vectorization. He trained and evaluated Naive Bayes, Random Forest, and LSTM models, achieving up to 95% accuracy.",
+    keywords: ["experience", "internship", "brainwave", "machine learning", "ml", "nlp", "fake news", "intern", "2025"],
+  },
+  {
+    id: "experience-edunet",
+    category: "experience",
+    title: "Edunet Foundation (IBM SkillsBuild) — Full Stack Developer Intern",
+    content:
+      "At Edunet Foundation through IBM SkillsBuild (Jul 2024 – Aug 2024), Nitish was a Full Stack Developer Intern. He gained hands-on experience in AI, Cloud Computing, and Front-End Development by building and presenting real-world projects, enhancing skills in machine learning, NLP, and chatbots.",
+    keywords: ["experience", "internship", "edunet", "ibm", "skillsbuild", "full stack", "intern", "cloud", "2024"],
   },
   {
     id: "project-bizagentx",
     category: "project",
-    title: "BizAgentX - Multi-Agent AI Platform",
+    title: "BizAgentX (Agentathon) — Multi-Agent AI Platform",
     content:
-      "BizAgentX is a multi-agent AI platform with Finance, Inventory, and Marketing agents coordinated by an Orchestrator. It uses intent classification, entity extraction, and Gemini integration. Built with Next.js, FastAPI, Python, Gemini, and PostgreSQL.",
-    keywords: ["project", "bizagentx", "multi-agent", "agent", "orchestrator", "gemini", "finance", "inventory", "marketing"],
+      "BizAgentX, built for Agentathon (Dec 2025, open source), is a multi-agent AI system with 4 specialized agents — Finance, Inventory, Marketing, and an Orchestrator. It uses Google Gemini AI with NLP-based intent classification and entity extraction to autonomously route and respond to business queries.",
+    keywords: ["project", "projects", "bizagentx", "agentathon", "multi-agent", "agent", "orchestrator", "gemini", "finance", "inventory", "marketing"],
   },
   {
     id: "project-suraksha",
     category: "project",
-    title: "Suraksha - PII Redaction Platform",
+    title: "Suraksha — PII Redaction Platform",
     content:
-      "Suraksha is a PII redaction platform that detects and masks Aadhaar and PAN numbers in documents using OCR, Microsoft Presidio, PDF processing, and canvas annotation, built with a privacy-first architecture using FastAPI and Next.js.",
-    keywords: ["project", "suraksha", "pii", "redaction", "privacy", "ocr", "presidio", "aadhaar", "pan", "document"],
+      "Suraksha (Nov 2025, open source) is a full-stack PII redaction tool built with Next.js, FastAPI, and Microsoft Presidio. It detects 10+ sensitive entity types (Aadhaar, PAN, Email, Phone, Passport, IFSC, and more) from PDFs and images using OCR plus custom regex recognizers, applies irreversible black-box redaction, and offers an HTML5 Canvas viewer with draw-to-redact, entity toggles, and Supabase auth — a privacy-first design that stores no documents permanently.",
+    keywords: ["project", "projects", "suraksha", "pii", "redaction", "privacy", "ocr", "presidio", "aadhaar", "pan", "passport", "ifsc", "document", "canvas"],
   },
   {
     id: "project-fakenews",
     category: "project",
     title: "Fake News Detector",
     content:
-      "The Fake News Detector classifies news as real or fake using NLP, TF-IDF, and machine learning (Random Forest, Naive Bayes, LSTM), reaching about 95% accuracy. Built with Python and scikit-learn.",
-    keywords: ["project", "fake news", "nlp", "tf-idf", "machine learning", "classification", "accuracy"],
+      "The Fake News Detector classifies news as real or fake using NLP, TF-IDF, and machine learning (Naive Bayes, Random Forest, LSTM), reaching up to 95% accuracy. Built in Python with scikit-learn during the Brainwave Matrix internship.",
+    keywords: ["project", "projects", "fake news", "nlp", "tf-idf", "machine learning", "classification", "accuracy", "lstm"],
   },
   {
     id: "certifications",
     category: "certification",
     title: "Certifications",
     content:
-      "Nitish has earned certifications including Google IT Automation with Python, IBM AI Foundations, Microsoft Azure AI Fundamentals, AWS Solutions Architecture, Cisco Python Essentials, Postman API Expert, and Prompt Engineering.",
-    keywords: ["certifications", "certificate", "google", "ibm", "azure", "aws", "cisco", "postman", "prompt engineering"],
+      "Nitish holds 9 certifications: Google IT Automation with Python (Coursera), IBM AI Foundations, Microsoft AI-900 Azure AI Fundamentals, J.P. Morgan Software Engineering Job Simulation, AWS Solutions Architecture Job Simulation, Cisco Python Essentials 1 & 2, Postman API Fundamentals Student Expert, AWS Foundations of Prompt Engineering, and IBM Prompt Engineering for Everyone.",
+    keywords: ["certifications", "certificate", "google", "ibm", "azure", "aws", "cisco", "postman", "jp morgan", "prompt engineering"],
   },
   {
     id: "achievements",
     category: "achievement",
     title: "Achievements",
     content:
-      "Nitish has built 10+ projects, completed 2 internships, learned 20+ technologies, earned 7 certifications, and made 15+ open source contributions.",
-    keywords: ["achievements", "stats", "numbers", "projects built", "contributions", "open source"],
+      "Nitish delivered multiple high-quality, end-to-end projects in just 2 months using agile methodologies for startups and enterprises under tight deadlines. He served as a Student Ambassador for Wipro DICE and LetsUpgrade, completed 2 internships, earned 9 certifications, and shipped 2 open-source AI projects.",
+    keywords: ["achievements", "stats", "numbers", "ambassador", "wipro", "letsupgrade", "rapid", "agile", "open source"],
   },
   {
     id: "hire",
     category: "philosophy",
     title: "Why hire Nitish / startup fit",
     content:
-      "Nitish should be hired because he ships production-grade, end-to-end solutions: full stack apps, AI products, SaaS platforms, modern frontends, and backend APIs deployed to production. He is a fast learner who owns features from architecture to deployment, making him a strong fit for startups, AI companies, and product teams that move quickly.",
+      "Nitish should be hired because he ships production-grade, end-to-end solutions fast: full-stack apps, multi-agent AI systems, and ML products, deployed and open-sourced. He delivered multiple projects in 2 months, owns features from architecture to deployment, and thrives in agile, high-velocity environments — making him a strong fit for startups, AI companies, and product teams.",
     keywords: ["hire", "why", "startup", "contribute", "value", "fit", "recruiter", "team", "strengths"],
   },
   {

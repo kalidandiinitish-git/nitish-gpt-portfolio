@@ -13,10 +13,10 @@ import { MessageItem } from "./message-item";
 import { Composer } from "./composer";
 
 const STATS = [
-  { value: "10+", label: "Projects" },
+  { value: "9", label: "Certifications" },
   { value: "2", label: "Internships" },
-  { value: "7", label: "Certifications" },
-  { value: "20+", label: "Technologies" },
+  { value: "2", label: "Open-source projects" },
+  { value: "95%", label: "ML accuracy" },
 ];
 
 const WIDGET_PHRASE: Record<WidgetType, string> = {

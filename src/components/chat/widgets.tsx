@@ -6,7 +6,7 @@ import { useQuery } from "@tanstack/react-query";
 import {
   Compass, Eye, Target, Code2, BookOpen, Rocket, Briefcase, CheckCircle2,
   Layers, Github, X, Award, Star, GitFork, Users, BookMarked, ArrowUpRight,
-  Mail, MapPin, Linkedin, Download, Send, Loader2, ArrowRight,
+  Mail, MapPin, Linkedin, Download, Send, Loader2, ArrowRight, Phone,
 } from "lucide-react";
 import {
   about, skills, experiences, projects, certifications, achievements,
@@ -363,6 +363,7 @@ function ContactWidget() {
 
   const links = [
     { icon: Mail, label: siteConfig.email, href: `mailto:${siteConfig.email}` },
+    { icon: Phone, label: siteConfig.phone, href: `tel:${siteConfig.phone.replace(/\s/g, "")}` },
     { icon: Linkedin, label: "LinkedIn", href: siteConfig.linkedin },
     { icon: Github, label: `github.com/${siteConfig.githubUsername}`, href: siteConfig.github },
     { icon: MapPin, label: siteConfig.location, href: undefined },
