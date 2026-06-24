@@ -103,7 +103,7 @@ export function Composer({ onSend, disabled, onStop, streaming }: ComposerProps)
 
   return (
     <div className="mx-auto w-full max-w-3xl px-3 sm:px-4">
-      <div className="flex items-end gap-1.5 rounded-[26px] border border-[#3a3a3a] bg-[#303030]/90 px-2.5 py-2 shadow-lg backdrop-blur transition-all focus-within:border-primary/60 focus-within:shadow-primary/10 sm:gap-2 sm:px-3">
+      <div className="flex items-end gap-1.5 rounded-[26px] border border-[#282D38] bg-[#14161C]/90 px-2.5 py-2 shadow-lg backdrop-blur transition-all focus-within:border-primary/60 focus-within:shadow-primary/10 sm:gap-2 sm:px-3">
         {/* Quick-actions menu */}
         <div className="relative" ref={menuRef}>
           <button
@@ -111,18 +111,18 @@ export function Composer({ onSend, disabled, onStop, streaming }: ComposerProps)
             onClick={() => setMenuOpen((v) => !v)}
             aria-label="Quick actions"
             aria-expanded={menuOpen}
-            className={`grid h-9 w-9 flex-shrink-0 place-items-center rounded-full transition-colors hover:bg-[#454545] hover:text-white ${menuOpen ? "bg-[#454545] text-white" : "text-[#b4b4b4]"}`}
+            className={`grid h-9 w-9 flex-shrink-0 place-items-center rounded-full transition-colors hover:bg-[#2C313D] hover:text-white ${menuOpen ? "bg-[#2C313D] text-white" : "text-[#A6A7AF]"}`}
           >
             <Plus size={20} className={menuOpen ? "rotate-45 transition-transform" : "transition-transform"} />
           </button>
           {menuOpen && (
-            <div className="absolute bottom-12 left-0 z-50 w-44 overflow-hidden rounded-xl border border-[#3a3a3a] bg-[#1c1c1c] py-1 shadow-2xl">
+            <div className="absolute bottom-12 left-0 z-50 w-44 overflow-hidden rounded-xl border border-[#282D38] bg-[#0F1116] py-1 shadow-2xl">
               {QUICK_ACTIONS.map((a) => (
                 <button
                   key={a.type}
                   type="button"
                   onClick={() => quickAction(a.type)}
-                  className="flex w-full items-center gap-3 px-3 py-2.5 text-left text-sm text-[#ececec] hover:bg-[#2a2a2a]"
+                  className="flex w-full items-center gap-3 px-3 py-2.5 text-left text-sm text-[#ECEAE3] hover:bg-[#181B21]"
                 >
                   <a.icon size={16} className="text-primary" /> {a.label}
                 </button>
@@ -139,7 +139,7 @@ export function Composer({ onSend, disabled, onStop, streaming }: ComposerProps)
           onKeyDown={onKeyDown}
           placeholder="Ask anything about Nitish"
           aria-label="Message AI Nitish"
-          className="max-h-[200px] flex-1 resize-none bg-transparent py-1.5 text-[15px] text-white outline-none placeholder:text-[#8e8e8e]"
+          className="max-h-[200px] flex-1 resize-none bg-transparent py-1.5 text-[15px] text-white outline-none placeholder:text-[#74757E]"
         />
 
         {streaming ? (
@@ -174,7 +174,7 @@ export function Composer({ onSend, disabled, onStop, streaming }: ComposerProps)
           </button>
         )}
       </div>
-      <p className="px-2 py-2 text-center text-[11px] leading-tight text-[#8e8e8e]">
+      <p className="px-2 py-2 text-center text-[11px] leading-tight text-[#74757E]">
         AI Nitish is grounded in Nitish Kalidandi&apos;s real profile. It can make mistakes.
       </p>
     </div>

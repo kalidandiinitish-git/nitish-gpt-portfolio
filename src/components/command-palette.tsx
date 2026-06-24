@@ -114,43 +114,43 @@ export function CommandPalette() {
       aria-label="Command palette"
     >
       <div
-        className="w-full max-w-xl overflow-hidden rounded-2xl border border-[#3a3a3a] bg-[#1c1c1c] shadow-2xl"
+        className="w-full max-w-xl overflow-hidden rounded-2xl border border-[#282D38] bg-[#0F1116] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
         onKeyDown={onKeyDown}
       >
-        <div className="flex items-center gap-3 border-b border-[#3a3a3a] px-4">
-          <Search size={18} className="text-[#8e8e8e]" />
+        <div className="flex items-center gap-3 border-b border-[#282D38] px-4">
+          <Search size={18} className="text-[#74757E]" />
           <input
             ref={inputRef}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Type a command or search…"
-            className="w-full bg-transparent py-4 text-sm text-white outline-none placeholder:text-[#8e8e8e]"
+            className="w-full bg-transparent py-4 text-sm text-white outline-none placeholder:text-[#74757E]"
             aria-label="Command search"
           />
-          <kbd className="rounded border border-[#3a3a3a] px-1.5 py-0.5 text-[10px] text-[#8e8e8e]">ESC</kbd>
+          <kbd className="rounded border border-[#282D38] px-1.5 py-0.5 text-[10px] text-[#74757E]">ESC</kbd>
         </div>
 
         <div className="max-h-[50vh] overflow-y-auto p-2">
-          {filtered.length === 0 && <p className="px-3 py-6 text-center text-sm text-[#8e8e8e]">No matching commands.</p>}
+          {filtered.length === 0 && <p className="px-3 py-6 text-center text-sm text-[#74757E]">No matching commands.</p>}
           {filtered.map((c, i) => (
             <button
               key={c.id}
               onMouseEnter={() => setIndex(i)}
               onClick={() => c.run()}
               className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm transition-colors ${
-                i === index ? "bg-primary/15" : "hover:bg-[#2a2a2a]"
+                i === index ? "bg-primary/15" : "hover:bg-[#181B21]"
               }`}
             >
-              <c.icon size={17} className={i === index ? "text-primary" : "text-[#8e8e8e]"} />
+              <c.icon size={17} className={i === index ? "text-primary" : "text-[#74757E]"} />
               <span className="flex-1 text-white">{c.label}</span>
-              {c.hint && <span className="text-xs text-[#8e8e8e]">{c.hint}</span>}
-              {i === index && <CornerDownLeft size={14} className="text-[#8e8e8e]" />}
+              {c.hint && <span className="text-xs text-[#74757E]">{c.hint}</span>}
+              {i === index && <CornerDownLeft size={14} className="text-[#74757E]" />}
             </button>
           ))}
         </div>
 
-        <div className="flex items-center gap-4 border-t border-[#3a3a3a] px-4 py-2.5 text-[11px] text-[#8e8e8e]">
+        <div className="flex items-center gap-4 border-t border-[#282D38] px-4 py-2.5 text-[11px] text-[#74757E]">
           <span className="flex items-center gap-1"><ArrowUp size={12} /><ArrowDown size={12} /> navigate</span>
           <span className="flex items-center gap-1"><CornerDownLeft size={12} /> select</span>
           <span className="ml-auto">AI Nitish · ⌘K</span>

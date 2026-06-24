@@ -15,7 +15,7 @@ function renderInline(text: string, keyPrefix: string) {
     }
     if (part.startsWith("`") && part.endsWith("`")) {
       return (
-        <code key={`${keyPrefix}-${i}`} className="rounded bg-[#2f2f2f] px-1.5 py-0.5 text-[13px]">
+        <code key={`${keyPrefix}-${i}`} className="rounded bg-[#1D212A] px-1.5 py-0.5 text-[13px]">
           {part.slice(1, -1)}
         </code>
       );
@@ -39,7 +39,7 @@ export function Markdown({ content }: { content: string }) {
       <ul key={key} className="my-2 ml-1 space-y-1.5">
         {list.map((item, i) => (
           <li key={i} className="flex gap-2">
-            <span className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[#8e8e8e]" />
+            <span className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[#74757E]" />
             <span>{renderInline(item, `${key}-${i}`)}</span>
           </li>
         ))}
@@ -77,5 +77,5 @@ export function Markdown({ content }: { content: string }) {
   });
   flushList("list-final");
 
-  return <div className="text-[15px] text-[#ececec]">{blocks}</div>;
+  return <div className="text-[15px] text-[#ECEAE3]">{blocks}</div>;
 }

@@ -36,11 +36,11 @@ export default function Home() {
   }, [mounted, convCount, activeId, newConversation, setActive]);
 
   if (!mounted) {
-    return <div className="h-screen w-screen bg-[#181818]" aria-hidden />;
+    return <div className="h-screen w-screen bg-[#070809]" aria-hidden />;
   }
 
   return (
-    <div className="relative flex h-screen w-screen overflow-hidden bg-[#181818] text-[#ececec]">
+    <div className="grain relative flex h-screen w-screen overflow-hidden bg-[#070809] text-[#ECEAE3]">
       <AmbientBackground />
       <SpotlightProvider />
       <CommandPalette />

@@ -198,13 +198,13 @@ export function ChatView() {
 
           <motion.h1
             initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}
-            className="text-center text-3xl font-semibold sm:text-4xl"
+            className="font-display text-center text-4xl font-semibold tracking-tight sm:text-5xl"
           >
             Hi, I&apos;m <span className="text-shimmer">AI Nitish</span>
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}
-            className="mt-2 text-center text-[15px] text-[#b4b4b4]"
+            className="mt-2 text-center text-[15px] text-[#A6A7AF]"
           >
             The conversational portfolio of {siteConfig.name} — <RotatingTagline />
           </motion.p>
@@ -212,7 +212,7 @@ export function ChatView() {
           {/* Credibility strip */}
           <motion.div
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }}
-            className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-[#8e8e8e]"
+            className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-[#74757E]"
           >
             {STATS.map((s) => (
               <span key={s.label} className="flex items-center gap-1.5">
@@ -229,19 +229,19 @@ export function ChatView() {
               <button
                 key={s.label}
                 onClick={() => send(s.query)}
-                className="spotlight group flex items-center gap-3 rounded-2xl border border-[#2f2f2f] bg-[#212121]/80 p-4 text-left backdrop-blur transition-all hover:-translate-y-0.5 hover:border-primary/50 hover:bg-[#262626]"
+                className="spotlight group flex items-center gap-3 rounded-2xl border border-[#1D212A] bg-[#13151A]/80 p-4 text-left backdrop-blur transition-all hover:-translate-y-0.5 hover:border-primary/50 hover:bg-[#1A1D24]"
               >
                 <span className="grid h-9 w-9 flex-shrink-0 place-items-center rounded-lg bg-primary/15 text-primary transition-colors group-hover:bg-primary group-hover:text-white">
                   <s.icon size={17} />
                 </span>
                 <span className="flex-1 text-sm text-white">{s.label}</span>
-                <ArrowRight size={15} className="text-[#6e6e6e] opacity-0 transition-opacity group-hover:opacity-100" />
+                <ArrowRight size={15} className="text-[#52535B] opacity-0 transition-opacity group-hover:opacity-100" />
               </button>
             ))}
           </motion.div>
 
-          <p className="mt-8 text-xs text-[#6e6e6e]">
-            Press <kbd className="rounded border border-[#3a3a3a] px-1.5 py-0.5">⌘K</kbd> for the command palette · or just start typing
+          <p className="mt-8 text-xs text-[#52535B]">
+            Press <kbd className="rounded border border-[#282D38] px-1.5 py-0.5">⌘K</kbd> for the command palette · or just start typing
           </p>
         </div>
       ) : (
@@ -268,7 +268,7 @@ export function ChatView() {
               <button
                 key={q.type}
                 onClick={() => send(WIDGET_PHRASE[q.type])}
-                className="flex flex-shrink-0 items-center gap-1.5 rounded-full border border-[#3a3a3a] bg-[#212121] px-3 py-1.5 text-xs capitalize text-[#b4b4b4] transition-colors hover:border-primary hover:text-white"
+                className="flex flex-shrink-0 items-center gap-1.5 rounded-full border border-[#282D38] bg-[#13151A] px-3 py-1.5 text-xs capitalize text-[#A6A7AF] transition-colors hover:border-primary hover:text-white"
               >
                 <q.icon size={13} /> {q.type}
               </button>

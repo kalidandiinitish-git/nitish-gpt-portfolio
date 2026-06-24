@@ -42,7 +42,7 @@ export function MessageItem({ message, isLast, streaming, onRegenerate }: Messag
         transition={{ duration: 0.25 }}
         className="flex justify-end"
       >
-        <div className="max-w-[75%] rounded-3xl bg-gradient-to-br from-[#343434] to-[#2b2b2b] px-5 py-2.5 text-[15px] text-white shadow-sm">
+        <div className="max-w-[75%] rounded-3xl bg-gradient-to-br from-[#222730] to-[#14161B] px-5 py-2.5 text-[15px] text-white shadow-sm">
           <span className="whitespace-pre-wrap">{message.content}</span>
         </div>
       </motion.div>
@@ -64,9 +64,9 @@ export function MessageItem({ message, isLast, streaming, onRegenerate }: Messag
           <Markdown content={message.content} />
         ) : (
           <div className="flex items-center gap-1 py-2">
-            <span className="h-2 w-2 animate-pulse rounded-full bg-[#8e8e8e]" />
-            <span className="h-2 w-2 animate-pulse rounded-full bg-[#8e8e8e] [animation-delay:150ms]" />
-            <span className="h-2 w-2 animate-pulse rounded-full bg-[#8e8e8e] [animation-delay:300ms]" />
+            <span className="h-2 w-2 animate-pulse rounded-full bg-[#74757E]" />
+            <span className="h-2 w-2 animate-pulse rounded-full bg-[#74757E] [animation-delay:150ms]" />
+            <span className="h-2 w-2 animate-pulse rounded-full bg-[#74757E] [animation-delay:300ms]" />
           </div>
         )}
 
@@ -77,7 +77,7 @@ export function MessageItem({ message, isLast, streaming, onRegenerate }: Messag
             {message.sources.map((s) => (
               <span
                 key={s.id}
-                className="rounded-full border border-[#2f2f2f] bg-[#212121] px-2.5 py-1 text-xs text-[#b4b4b4]"
+                className="rounded-full border border-[#1D212A] bg-[#13151A] px-2.5 py-1 text-xs text-[#A6A7AF]"
               >
                 {s.title}
               </span>
@@ -86,29 +86,29 @@ export function MessageItem({ message, isLast, streaming, onRegenerate }: Messag
         )}
 
         {!streaming && message.content && (
-          <div className="mt-2 flex items-center gap-1 text-[#8e8e8e]">
-            <button onClick={copy} aria-label="Copy" className="rounded-md p-1.5 hover:bg-[#2f2f2f] hover:text-white">
+          <div className="mt-2 flex items-center gap-1 text-[#74757E]">
+            <button onClick={copy} aria-label="Copy" className="rounded-md p-1.5 hover:bg-[#1D212A] hover:text-white">
               {copied ? <Check size={16} /> : <Copy size={16} />}
             </button>
             <button
               onClick={() => setVote(vote === "up" ? null : "up")}
               aria-label="Good response"
-              className={`rounded-md p-1.5 hover:bg-[#2f2f2f] hover:text-white ${vote === "up" ? "text-primary" : ""}`}
+              className={`rounded-md p-1.5 hover:bg-[#1D212A] hover:text-white ${vote === "up" ? "text-primary" : ""}`}
             >
               <ThumbsUp size={16} />
             </button>
             <button
               onClick={() => setVote(vote === "down" ? null : "down")}
               aria-label="Bad response"
-              className={`rounded-md p-1.5 hover:bg-[#2f2f2f] hover:text-white ${vote === "down" ? "text-red-400" : ""}`}
+              className={`rounded-md p-1.5 hover:bg-[#1D212A] hover:text-white ${vote === "down" ? "text-red-400" : ""}`}
             >
               <ThumbsDown size={16} />
             </button>
-            <button onClick={speak} aria-label="Read aloud" className="rounded-md p-1.5 hover:bg-[#2f2f2f] hover:text-white">
+            <button onClick={speak} aria-label="Read aloud" className="rounded-md p-1.5 hover:bg-[#1D212A] hover:text-white">
               <Volume2 size={16} />
             </button>
             {isLast && onRegenerate && (
-              <button onClick={onRegenerate} aria-label="Regenerate" className="rounded-md p-1.5 hover:bg-[#2f2f2f] hover:text-white">
+              <button onClick={onRegenerate} aria-label="Regenerate" className="rounded-md p-1.5 hover:bg-[#1D212A] hover:text-white">
                 <RefreshCw size={16} />
               </button>
             )}

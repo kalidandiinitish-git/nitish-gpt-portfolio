@@ -16,7 +16,7 @@ export default function OpengraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "center",
-          backgroundColor: "#0A0A0A",
+          backgroundColor: "#070809",
           backgroundImage:
             "radial-gradient(circle at 25% 30%, rgba(16,163,127,0.35), transparent 45%)",
           padding: "80px",

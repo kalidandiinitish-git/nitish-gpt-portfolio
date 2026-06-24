@@ -37,7 +37,7 @@ export function TopBar({ sidebarOpen, onToggleSidebar }: { sidebarOpen: boolean;
     }
   }
 
-  const menuItem = "flex w-full items-center gap-3 px-3 py-2.5 text-left text-sm text-[#ececec] hover:bg-[#2a2a2a]";
+  const menuItem = "flex w-full items-center gap-3 px-3 py-2.5 text-left text-sm text-[#ECEAE3] hover:bg-[#181B21]";
 
   return (
     <header className="flex h-14 flex-shrink-0 items-center justify-between px-2 sm:px-4">
@@ -45,7 +45,7 @@ export function TopBar({ sidebarOpen, onToggleSidebar }: { sidebarOpen: boolean;
       <button
         onClick={onToggleSidebar}
         aria-label="Toggle sidebar"
-        className="mr-1 grid h-9 w-9 flex-shrink-0 place-items-center rounded-lg text-[#b4b4b4] hover:bg-[#2f2f2f] hover:text-white md:hidden"
+        className="mr-1 grid h-9 w-9 flex-shrink-0 place-items-center rounded-lg text-[#A6A7AF] hover:bg-[#1D212A] hover:text-white md:hidden"
       >
         <PanelLeft size={20} />
       </button>
@@ -54,13 +54,13 @@ export function TopBar({ sidebarOpen, onToggleSidebar }: { sidebarOpen: boolean;
         <button
           onClick={() => setTitleMenu((v) => !v)}
           aria-expanded={titleMenu}
-          className="flex items-center gap-1 rounded-lg px-2 py-1.5 text-base font-semibold text-white hover:bg-[#2f2f2f] sm:px-3 sm:text-lg"
+          className="flex items-center gap-1 rounded-lg px-2 py-1.5 font-display text-lg font-semibold text-white hover:bg-[#1D212A] sm:px-3 sm:text-xl"
         >
           AI Nitish
-          <ChevronDown size={18} className={`text-[#b4b4b4] transition-transform ${titleMenu ? "rotate-180" : ""}`} />
+          <ChevronDown size={18} className={`text-[#A6A7AF] transition-transform ${titleMenu ? "rotate-180" : ""}`} />
         </button>
         {titleMenu && (
-          <div className="absolute left-0 top-12 z-50 w-52 overflow-hidden rounded-xl border border-[#3a3a3a] bg-[#1c1c1c] py-1 shadow-2xl">
+          <div className="absolute left-0 top-12 z-50 w-52 overflow-hidden rounded-xl border border-[#282D38] bg-[#0F1116] py-1 shadow-2xl">
             <button onClick={() => { newConversation(); setTitleMenu(false); }} className={menuItem}>
               <PenSquare size={16} className="text-primary" /> New chat
             </button>
@@ -74,15 +74,15 @@ export function TopBar({ sidebarOpen, onToggleSidebar }: { sidebarOpen: boolean;
       <div className="flex items-center gap-1.5 sm:gap-2">
         <button
           onClick={() => window.dispatchEvent(new Event(OPEN_PALETTE_EVENT))}
-          className="flex items-center gap-2 rounded-full border border-[#3a3a3a] px-2.5 py-1.5 text-sm text-[#b4b4b4] hover:bg-[#2f2f2f] hover:text-white sm:px-3"
+          className="flex items-center gap-2 rounded-full border border-[#282D38] px-2.5 py-1.5 text-sm text-[#A6A7AF] hover:bg-[#1D212A] hover:text-white sm:px-3"
           aria-label="Open command palette"
         >
           <Search size={15} />
-          <kbd className="hidden rounded border border-[#3a3a3a] px-1 text-[10px] sm:inline">⌘K</kbd>
+          <kbd className="hidden rounded border border-[#282D38] px-1 text-[10px] sm:inline">⌘K</kbd>
         </button>
         <button
           onClick={share}
-          className="flex items-center gap-2 rounded-full border border-[#3a3a3a] px-2.5 py-1.5 text-sm text-white hover:bg-[#2f2f2f] sm:px-3"
+          className="flex items-center gap-2 rounded-full border border-[#282D38] px-2.5 py-1.5 text-sm text-white hover:bg-[#1D212A] sm:px-3"
         >
           {shared ? <Check size={16} /> : <Share size={16} />}
           <span className="hidden sm:inline">{shared ? "Copied" : "Share"}</span>
@@ -90,7 +90,7 @@ export function TopBar({ sidebarOpen, onToggleSidebar }: { sidebarOpen: boolean;
         <button
           onClick={() => newConversation()}
           aria-label="New chat"
-          className="grid h-9 w-9 place-items-center rounded-lg text-[#b4b4b4] hover:bg-[#2f2f2f] hover:text-white"
+          className="grid h-9 w-9 place-items-center rounded-lg text-[#A6A7AF] hover:bg-[#1D212A] hover:text-white"
         >
           <PenSquare size={18} />
         </button>
@@ -99,12 +99,12 @@ export function TopBar({ sidebarOpen, onToggleSidebar }: { sidebarOpen: boolean;
             onClick={() => setMoreMenu((v) => !v)}
             aria-label="More options"
             aria-expanded={moreMenu}
-            className="grid h-9 w-9 place-items-center rounded-lg text-[#b4b4b4] hover:bg-[#2f2f2f] hover:text-white"
+            className="grid h-9 w-9 place-items-center rounded-lg text-[#A6A7AF] hover:bg-[#1D212A] hover:text-white"
           >
             <MoreHorizontal size={18} />
           </button>
           {moreMenu && (
-            <div className="absolute right-0 top-12 z-50 w-52 overflow-hidden rounded-xl border border-[#3a3a3a] bg-[#1c1c1c] py-1 shadow-2xl">
+            <div className="absolute right-0 top-12 z-50 w-52 overflow-hidden rounded-xl border border-[#282D38] bg-[#0F1116] py-1 shadow-2xl">
               <a href={siteConfig.resumeUrl} download className={menuItem} onClick={() => setMoreMenu(false)}>
                 <Download size={16} className="text-primary" /> Download resume
               </a>

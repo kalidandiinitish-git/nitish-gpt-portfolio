@@ -8,18 +8,19 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        background: "#0A0A0A",
-        surface: "#111111",
-        border: "#222222",
+        background: "#070809",
+        surface: "#13151A",
+        border: "#282D38",
         primary: {
           DEFAULT: "#10A37F",
           foreground: "#FFFFFF",
         },
         accent: "#19C37D",
-        muted: "#A1A1AA",
+        muted: "#A6A7AF",
       },
       fontFamily: {
         sans: ["var(--font-inter)", "ui-sans-serif", "system-ui", "sans-serif"],
+        display: ["var(--font-display)", "ui-serif", "Georgia", "serif"],
       },
       keyframes: {
         "fade-up": {
