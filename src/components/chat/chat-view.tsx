@@ -3,14 +3,15 @@
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import {
-  Sparkles, User, Code2, FolderGit2, Briefcase, Award,
-  Github, Mail, BarChart3, FileText, ArrowRight,
+  User, Code2, FolderGit2, Briefcase, Award,
+  Github, Mail, BarChart3, FileText, ArrowRight, Sparkles,
 } from "lucide-react";
 import { useChatStore } from "@/lib/store";
 import { detectWidget, widgetIntro, ASK_WIDGET_EVENT, type WidgetType } from "@/lib/widgets";
 import { siteConfig } from "@/lib/site-config";
 import { MessageItem } from "./message-item";
 import { Composer } from "./composer";
+import { SparkLogo } from "./spark-logo";
 
 const STATS = [
   { value: "9", label: "Certifications" },
@@ -188,25 +189,23 @@ export function ChatView() {
             initial={{ scale: 0.7, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ type: "spring", stiffness: 200, damping: 18 }}
-            className="relative mb-6"
+            className="relative mb-6 grid place-items-center"
           >
-            <span className="absolute inset-0 animate-ping rounded-2xl bg-primary/30" style={{ animationDuration: "3s" }} />
-            <span className="relative grid h-[68px] w-[68px] place-items-center rounded-2xl bg-gradient-to-br from-primary to-accent text-white shadow-lg shadow-primary/30">
-              <Sparkles size={32} />
-            </span>
+            <div className="absolute h-24 w-24 rounded-full bg-primary/20 blur-2xl" />
+            <SparkLogo size={52} className="relative drop-shadow-[0_0_20px_rgba(16,163,127,0.45)]" />
           </motion.div>
 
           <motion.h1
             initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}
-            className="font-display text-center text-4xl font-semibold tracking-tight sm:text-5xl"
+            className="font-display text-center text-[34px] font-semibold leading-tight tracking-tight sm:text-5xl"
           >
             Hi, I&apos;m <span className="text-shimmer">AI Nitish</span>
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}
-            className="mt-2 text-center text-[15px] text-[#A6A7AF]"
+            className="mt-3 max-w-md text-center text-[15px] leading-relaxed text-[#A6A7AF]"
           >
-            The conversational portfolio of {siteConfig.name} — <RotatingTagline />
+            Ask me anything about {siteConfig.name} — <RotatingTagline /> from Hyderabad.
           </motion.p>
 
           {/* Credibility strip */}
@@ -229,7 +228,7 @@ export function ChatView() {
               <button
                 key={s.label}
                 onClick={() => send(s.query)}
-                className="spotlight group flex items-center gap-3 rounded-2xl border border-[#1D212A] bg-[#13151A]/80 p-4 text-left backdrop-blur transition-all hover:-translate-y-0.5 hover:border-primary/50 hover:bg-[#1A1D24]"
+                className="spotlight group flex items-center gap-3 rounded-2xl border border-white/[0.07] bg-gradient-to-b from-[#16181F] to-[#111318] p-4 text-left shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] backdrop-blur transition-all hover:-translate-y-0.5 hover:border-primary/50"
               >
                 <span className="grid h-9 w-9 flex-shrink-0 place-items-center rounded-lg bg-primary/15 text-primary transition-colors group-hover:bg-primary group-hover:text-white">
                   <s.icon size={17} />
@@ -262,15 +261,15 @@ export function ChatView() {
 
       {/* Quick-access widget rail */}
       {!isEmpty && (
-        <div className="mx-auto w-full max-w-3xl px-4">
-          <div className="flex gap-2 overflow-x-auto pb-2">
+        <div className="mx-auto w-full max-w-3xl px-3 sm:px-4">
+          <div className="marquee-mask flex gap-2 overflow-x-auto pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {QUICK.map((q) => (
               <button
                 key={q.type}
                 onClick={() => send(WIDGET_PHRASE[q.type])}
-                className="flex flex-shrink-0 items-center gap-1.5 rounded-full border border-[#282D38] bg-[#13151A] px-3 py-1.5 text-xs capitalize text-[#A6A7AF] transition-colors hover:border-primary hover:text-white"
+                className="flex flex-shrink-0 items-center gap-1.5 rounded-full border border-white/[0.08] bg-[#15171D] px-3 py-1.5 text-xs capitalize text-[#A6A7AF] transition-all hover:border-primary/60 hover:text-white"
               >
-                <q.icon size={13} /> {q.type}
+                <q.icon size={13} className="text-primary" /> {q.type}
               </button>
             ))}
           </div>

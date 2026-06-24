@@ -2,10 +2,11 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Copy, Check, ThumbsUp, ThumbsDown, RefreshCw, Volume2, Sparkles } from "lucide-react";
+import { Copy, Check, ThumbsUp, ThumbsDown, RefreshCw, Volume2 } from "lucide-react";
 import type { ChatMessage } from "@/lib/store";
 import { Markdown } from "./markdown";
 import { WidgetRenderer } from "./widgets";
+import { SparkLogo } from "./spark-logo";
 
 interface MessageItemProps {
   message: ChatMessage;
@@ -56,8 +57,8 @@ export function MessageItem({ message, isLast, streaming, onRegenerate }: Messag
       transition={{ duration: 0.25 }}
       className="flex gap-4"
     >
-      <span className="mt-1 grid h-8 w-8 flex-shrink-0 place-items-center rounded-full bg-gradient-to-br from-primary to-accent text-white shadow-sm shadow-primary/20">
-        <Sparkles size={16} />
+      <span className="mt-1 grid h-8 w-8 flex-shrink-0 place-items-center rounded-full border border-[#282D38] bg-[#0B0D10]">
+        <SparkLogo size={18} />
       </span>
       <div className="min-w-0 flex-1">
         {message.content ? (

@@ -15,7 +15,8 @@ import {
 import { siteConfig } from "@/lib/site-config";
 import type { WidgetType } from "@/lib/widgets";
 
-const card = "spotlight rounded-2xl border border-[#282D38] bg-[#13151A] p-4";
+const card =
+  "spotlight rounded-2xl border border-white/[0.07] bg-gradient-to-b from-[#16181F] to-[#111318] p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.04),0_10px_30px_-18px_rgba(0,0,0,0.8)] transition-colors";
 
 function Grid({ children }: { children: React.ReactNode }) {
   return (

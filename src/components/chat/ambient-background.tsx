@@ -28,6 +28,14 @@ export function AmbientBackground() {
       />
       {/* one slow, very soft accent orb */}
       <div className="absolute -top-24 left-1/2 h-[380px] w-[680px] -translate-x-1/2 animate-float rounded-full bg-primary/[0.07] blur-[120px]" />
+      {/* soft glow rising from the composer area */}
+      <div
+        className="absolute inset-x-0 bottom-0 h-64"
+        style={{
+          background:
+            "radial-gradient(80% 100% at 50% 100%, rgba(16,163,127,0.10), transparent 70%)",
+        }}
+      />
     </div>
   );
 }
