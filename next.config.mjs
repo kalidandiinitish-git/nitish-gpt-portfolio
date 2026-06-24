@@ -10,7 +10,7 @@ const nextConfig = {
       { protocol: "https", hostname: "opengraph.githubassets.com" },
     ],
   },
-  async headers() {
+  async headers() {    
     return [
       {
         source: "/:path*",
