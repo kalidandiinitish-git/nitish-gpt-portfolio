@@ -20,6 +20,14 @@ const nextConfig = {
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
         ],
       },
+      {
+        // Always revalidate the app shell so visitors never see a stale UI.
+        // (Hashed assets under /_next/static remain immutable & cached.)
+        source: "/",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=0, must-revalidate" },
+        ],
+      },
     ];
   },
 };
